@@ -43,6 +43,8 @@ footer{text-align:center}
 iframe{width:100%;height:320px;border:4px solid var(--white);border-radius:20px;margin-top:16px;box-shadow:0 8px 24px #0002}
 @keyframes up{from{opacity:0;transform:translateY(-30px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.photo{width:100%;height:220px;object-fit:contain;background:#fff;border-radius:12px;margin-bottom:12px}
+
 </style>
 </head>
 <body>
@@ -81,43 +83,50 @@ iframe{width:100%;height:320px;border:4px solid var(--white);border-radius:20px;
 <script>
 /* ===== المنيو: لتزيد برودكت انسخ سطر، ولتنقص امحي سطر =====
    البيتزا: [name, الاسم, description, الوصف, [M, L, XL, XXL, XXXL]] */
-const P = [550000,800000,1100000,1350000,1600000];   // أسعار تجريبية
-const S = [700000,1000000,1250000,1550000,1850000];
+const P = [350000,700000,950000,1200000,1450000]; 
+const W = [550000,900000,1150000,1450000,1800000];  // أسعار تجريبية
+const S = [550000,900000,1150000,1450000,1800000];
 const menu = {
  red: [
-  ["Product 1","منتج 1","Description","الوصف",P],
-  ["Product 2","منتج 2","Description","الوصف",P],
-  ["Product 3","منتج 3","Description","الوصف",P],
-  ["Product 4","منتج 4","Description","الوصف",P],
-  ["Product 5","منتج 5","Description","الوصف",P]
+  ["Margherita","مارغريتا","Sauce, Mozarella","صلصة,جبنة موزاريلا",P,"images/margherita.jpeg"],
+  ["Garlic Bread Cheese","خبز ثوم و جبنة","Garlic Butter,Mozarella","زبدة الثوم, موزاريلا",P,"images/garlic.jpeg"],
+  ["Vegeterian"," خضار","Vegeterian Sauce, Vegetables , Mozarella","صلصة خضار, خضار مشكلة, موزايلا",P,"images/veg.jpeg"]
  ],
  white: [
-  ["Product 6","منتج 6","Description","الوصف",P],
-  ["Product 7","منتج 7","Description","الوصف",P],
-  ["Product 8","منتج 8","Description","الوصف",P],
-  ["Product 9","منتج 9","Description","الوصف",P],
-  ["Product 10","منتج 10","Description","الوصف",P]
+  ["Mexicano","مكسيكانو","Hot Sauce,Smoked Turkey,Pepper,Mozzarella","صلصة حارة,رومي مدخن,فليفلة,موزاريلا",W,"images/mex.jpeg"],
+  ["Tropicana","تروبيكانا","Sauce,Smoked Turkey,Vegetable,Mozarella","صلصة,رومي مدخن,خضار,موزاريلا",W,"images/tro.jpeg"],
+  ["Pepperoni","بيبيروني ","Pepperoni,Tomato Sauce,Mozzarella","بيبيروني,صلصة طماطم,موزاريلا",W,"images/pep.jpeg"],
+  ["4 Cheese","4 شيز","Sauce,Mozzarella,Cheddar","صلصة,موزاريلا,شيدر",W,"images/4c.jpeg"],
+  ["Hot Spicy","هوت سبايسي","Sauce,Sausage,Onion,Green Hot Pepper,Mozzarella","صلصة,سجق,بصل,فليفلة خضراء حرة,موزاريلا",W,"images/hot.jpeg"],
+  ["Americana","امريكانا","Sauce,Sausage,Onion,Green Pepper,Mozzarella","صلصة,سجق,بصل,فليفلة خضراء,موزاريلا",W,"images/ame.jpeg"],
  ],
  spec: [
-  ["Product 1","منتج 1","Description","الوصف",S],
-  ["Product 2","منتج 2","Description","الوصف",S],
-  ["Product 3","منتج 3","Description","الوصف",S],
-  ["Product 4","منتج 4","Description","الوصف",S],
-  ["Product 5","منتج 5","Description","الوصف",S]
+  ["Choco","شوكو","Pizza Dough,Chocolate,Banana,Strawberry","عجينة البيتزا,شوكولا,موز,فراولة",S,"images/cho.jpeg"],
+  ["Sausage","سجق","Sauce,Sausage,Mozarella,Vegetable","صلصة,سجق,موزاريلا,خضار مشكلة,",S,"images/sau.jpeg"],
+  ["Mortadella","مورتاديلا","Mortadella,Tomato Sauce,Mozzarella,Mixed Vegetable","مرتديلا,صلصة طماطم,موزاريلا,خضار مشكلة",S,"images/mor.jpeg"],
+  ["Mighty Meaty","مايتي ميتي","Sauce,Pepperoni,Mortadella,Smoked Turkey,Sausage,Mozzarella","صلصة,بيبيروني,مرتديلا,ديك رومي مدخن,سجق,موزاريلا",S,"images/mig.jpeg"],
+  ["Four Season","الفصول الأربعة","Sauce,Smoked Turkey,Vegetables","صلصة,ديك رومي مدخن,خضار,سجق,موزاريلا",S,"images/4s.jpeg"],
+  ["Capri","كابري","Mushroom,Sausage,Mozzarella","فطر,سجق,موزاريلا",S,"images/cap.jpeg"],
+  ["Special Miami","ميامي سبيشال","Sauce,A Little Of All Types Of Meat And Vegetables","صلصة,القليل من جميغ انواع اللحوم و الخضار ,موزاريلا",S,"images/spe.jpeg"],
+  ["Miami Chicken","ميامي تشيكن","Vegetales,Cheese,Sauce,Chicken","خضار,دجاج,جبنة,صلصة",S,"images/mia.jpeg"],
+  ["Chipsy Miami","شيبسي ميامي","Vegetables,Chicken,Cheese,Sauce,Chips","خضار,دجاج,جبنة,صلصة,شيبس",S,"images/chi.jpeg"],
+  ["BBQ Chicken Miami","ميامي تشيكن باربكيو","Sauce,Mozzarella,Chicken,Vegetables","صلصة,موزاريلا,دجاج,خضار",S,"images/bbq.jpeg"],
+  ["Tuna","تونا","Sauce,Tuna,Vegetable,Mozzarella","صلصة,تونا,خضار,موزاريلا",S,"images/tun.jpeg"],
+  ["Crazy","كريزي","Choose Your Pizza With Any 4 Toppings","اختر البيتزا على كيفك من 4 مكونات",S,"images/cra.jpeg"],
  ],
  /* الإضافات والمشروبات: [name, الاسم, description, الوصف, price] */
  extra: [
-  ["Product 1","منتج 1","Description","الوصف",250000],
-  ["Product 2","منتج 2","Description","الوصف",200000],
-  ["Product 3","منتج 3","Description","الوصف",500000],
-  ["Product 4","منتج 4","Description","الوصف",100000],
-  ["Product 5","منتج 5","Description","الوصف",50000]
+  ["Fries Small","بطاطا صغير","","",250000],
+  ["Fries Large","بطاطا كبير","","",500000],
+  ["Soft Drink","مشروب غازي","","",100000],
+  ["Small Water","مياه صغير","","",30000]
  ]
 };
 const names = ["M","L","XL","XXL","XXXL"];
 for (const [id, items] of Object.entries(menu)) {
-  document.getElementById(id).innerHTML = items.map(([en, ar, d, da, price]) => `
+ document.getElementById(id).innerHTML = items.map(([en, ar, d, da, price, img]) => `
     <article class="card">
+      ${img ? `<img class="photo" src="${img}" alt="${en}" loading="lazy">` : ""}
       <div class="names"><span>${en}</span><span dir="rtl">${ar}</span></div>
       <div class="desc"><p>${d}</p><p dir="rtl">${da}</p></div>
       ${Array.isArray(price)
